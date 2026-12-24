@@ -3,3 +3,22 @@ let board;
 let baordWidth = 500;
 let boardHeight = 600;
 let context;
+
+//spaceship
+let shipimg = new Image();
+shipimg.src = "assets/ship_01.png";
+
+//asteriods
+let astimg = [];
+
+astimg[0] = new Image();
+astimg[0].src = "assets/asteriods_01.png"; 
+
+astimg[1] = new Image();
+astimg[1].src= "assets/asteriods_02.png";
+
+astimg[2]=new Image();
+astimg[2].src ="assets/asteriods_03.png";
+
+astimg[3]=new Image();
+astimg[3].src= "assets/asteriods_04.png";

@@ -1,7 +1,7 @@
 //board
 let board;
-let boardWidth = 500;
-let boardHeight = 600;
+let boardWidth = 800;
+let boardHeight = 500;
 let context;
 
 //spaceship
@@ -36,11 +36,36 @@ let ship = {
     height: shipHeight
 };
 
+let gr = 0.05;
+let velocityy =0;
+
+let keys ={
+    up:false,
+    down:false
+};
+
 //draw n update game
 function update(){
     requestAnimationFrame(update);
 
     context.clearRect(0,0,board.width,board.height);
+
+    //spaceship movement
+    velocityy += gr;
+    if(keys.up){
+        velocityy -= 0.35;
+    }
+
+    if(keys.down){
+        velocityy += 0.35;
+    }
+
+    velocityy = Math.max(Math.min(velocityy,4),-4);
+
+    ship.y += velocityy;
+
+    //keeping ship isndie the canvas
+    ship.y = Math.max(0,Math.min(ship.y,boardHeight - ship.height));
 
     context.drawImage(shipimg,ship.x,ship.y,ship.width,ship.height);
 }
@@ -53,4 +78,26 @@ window.onload = function(){
     context = board.getContext("2d");
 
     requestAnimationFrame(update);
+
+    document.addEventListener("keydown",moveship);
+    document.addEventListener("keyup",stopship);
 };
+
+//keebs controls
+function moveship(e){
+    if (e.code == "ArrowUp"|| e.code == "Space"){
+        keys.up = true;
+    }
+    if(e.code == "ArrowDown"){
+        keys.down = true;
+    }
+}
+
+function stopship(e){
+    if(e.code == "ArrowUp"|| e.code == "Space"){
+        keys.up = false;
+    }
+    if(e.code == "ArrowDown"){
+        keys.down = false;
+    }
+}

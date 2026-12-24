@@ -75,13 +75,21 @@ function update(){
 
     context.drawImage(shipimg,ship.x,ship.y,ship.width,ship.height);
 
-    //draw asteruids
+    //draw asteruids and rotate
     for(let i = 0; i < astarray.length;i++){
     let ast = astarray[i];
 
     ast.x += astspeed;
+    ast.angle += ast.rotatesp;
 
-    context.drawImage(ast.img,ast.x,ast.y,ast.width,ast.height);
+    context.save();
+
+    context.translate(ast.x + ast.width/2,ast.y + ast.height/2);
+    context.rotate(ast.angle);
+
+    context.drawImage(ast.img,-ast.width/2,-ast.height/2,ast.width,ast.height);
+
+    context.restore();
     }
 }
 
@@ -97,7 +105,9 @@ function placeast(){
         x : boardWidth,
         y : y,
         width:size,
-        height:size
+        height:size,
+        angle: 0,
+        rotatesp: (Math.random()-0.5)*0.08
     };
     astarray.push(ast);
 }

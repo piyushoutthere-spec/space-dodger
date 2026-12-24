@@ -1,6 +1,6 @@
 //board
 let board;
-let baordWidth = 500;
+let boardWidth = 500;
 let boardHeight = 600;
 let context;
 
@@ -22,3 +22,16 @@ astimg[2].src ="assets/asteriods_03.png";
 
 astimg[3]=new Image();
 astimg[3].src= "assets/asteriods_04.png";
+
+//spaceship position
+let shipWidth = 48;
+let shipHeight = 36;
+let shipX = boardWidth/8;
+let shipY= boardHeight/2;
+
+let ship = {
+    x:shipX,
+    y:shipY,
+    width: shipWidth,
+    height: shipHeight
+};

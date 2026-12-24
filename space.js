@@ -35,3 +35,22 @@ let ship = {
     width: shipWidth,
     height: shipHeight
 };
+
+//draw n update game
+function update(){
+    requestAnimationFrame(update);
+
+    context.clearRect(0,0,board.width,board.height);
+
+    context.drawImage(shipimg,ship.x,ship.y,ship.width,ship.height);
+}
+
+window.onload = function(){
+    board = document.getElementById("board");
+    board.height = boardHeight;
+    board.width = boardWidth;
+    
+    context = board.getContext("2d");
+
+    requestAnimationFrame(update);
+};

@@ -6,7 +6,10 @@ let context;
 
 //spaceship
 let shipimg = new Image();
-shipimg.src = "../assets/ship_01.png";
+
+let selectedshi = Number(sessionStorage.getItem("selectedship")||0);
+
+shipimg.src = "../assets/ship_0" + (selectedshi + 1) + ".png";
 
 //asteriods
 let astimg = [];

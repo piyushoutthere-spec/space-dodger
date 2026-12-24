@@ -9,3 +9,15 @@ body{
     background-image:url(assets/Screenshot\ 2026-12-24\ 155013.png);
     background-size:cover;
 }
+
+#restart{
+    display:none;
+    margin:15px auto;
+    padding: 10px 25px;
+    background-color: white;
+    color:black;
+    border:none;
+    font-family:'Courier New', Courier, monospace;
+    font-size:20px;
+    cursor:pointer;   
+}

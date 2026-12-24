@@ -72,6 +72,7 @@ function update(){
 
         context.font = "22px Courier New";
         context.fillText("Final Score: "+score, boardWidth/2,boardHeight/2+45);
+        document.getElementById("restart").style.display = "block";
         return;
     }
 
@@ -91,7 +92,11 @@ function update(){
     ship.y += velocityy;
 
     //keeping ship isndie the canvas
-    ship.y = Math.max(0,Math.min(ship.y,boardHeight - ship.height));
+    //check top n bottom collision
+    if(ship.y <=0 || ship.y + ship.height >= boardHeight){
+        gameover = true;
+        return;
+    }
 
     context.drawImage(shipimg,ship.x,ship.y,ship.width,ship.height);
 
@@ -132,6 +137,7 @@ function update(){
     }
     context.fillStyle = "white";
     context.font = "25px Courier New";
+    context.textAlign ="left";
     context.fillText("Score:"+ score,20,35);
     context.fillText("Level: "+ level,20,65);
 }
@@ -174,6 +180,21 @@ function collision(ship,ast){
            ship.y + ship.height - pad > ast.y + pad;
 }
 
+//restart game
+function restart(){
+    gameover = false;
+    score=0;
+    level = 1;
+
+    astarray=[];
+    astspeed = -3;
+
+    ship.y = boardHeight/2;
+    velocityy = 0;
+
+    document.getElementById("restart").style.display = "none";
+}
+
 window.onload = function(){
     board = document.getElementById("board");
     board.height = boardHeight;
@@ -183,6 +204,8 @@ window.onload = function(){
 
     document.addEventListener("keydown",moveship);
     document.addEventListener("keyup",stopship);
+
+    document.getElementById("restart").addEventListener("click",restart);
 
     requestAnimationFrame(update);
     moreast();

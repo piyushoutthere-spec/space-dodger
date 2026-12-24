@@ -12,16 +12,22 @@ shipimg.src = "assets/ship_01.png";
 let astimg = [];
 
 astimg[0] = new Image();
-astimg[0].src = "assets/asteriods_01.png"; 
+astimg[0].src = "assets/asteroid_01.png"; 
 
 astimg[1] = new Image();
-astimg[1].src= "assets/asteriods_02.png";
+astimg[1].src= "assets/asteroid_02.png";
 
 astimg[2]=new Image();
-astimg[2].src ="assets/asteriods_03.png";
+astimg[2].src ="assets/asteroid_03.png";
 
 astimg[3]=new Image();
-astimg[3].src= "assets/asteriods_04.png";
+astimg[3].src= "assets/asteroid_04.png";
+
+//asteriod
+let astarray = [];
+let astwidth = 55;
+let astheight = 55;
+let astspeed = -3;
 
 //spaceship position
 let shipWidth = 48;
@@ -68,6 +74,32 @@ function update(){
     ship.y = Math.max(0,Math.min(ship.y,boardHeight - ship.height));
 
     context.drawImage(shipimg,ship.x,ship.y,ship.width,ship.height);
+
+    //draw asteruids
+    for(let i = 0; i < astarray.length;i++){
+    let ast = astarray[i];
+
+    ast.x += astspeed;
+
+    context.drawImage(ast.img,ast.x,ast.y,ast.width,ast.height);
+    }
+}
+
+//create random asetiods
+function placeast(){
+    let size = 35 + Math.random()*35;
+    let y = Math.random()*(boardHeight - size);
+
+    let img = astimg[Math.floor(Math.random()*astimg.length)];
+
+    let ast = {
+        img: img,
+        x : boardWidth,
+        y : y,
+        width:size,
+        height:size
+    };
+    astarray.push(ast);
 }
 
 window.onload = function(){
@@ -77,11 +109,13 @@ window.onload = function(){
     
     context = board.getContext("2d");
 
-    requestAnimationFrame(update);
-
     document.addEventListener("keydown",moveship);
     document.addEventListener("keyup",stopship);
+
+    requestAnimationFrame(update);
+    setInterval(placeast, 1400);
 };
+
 
 //keebs controls
 function moveship(e){

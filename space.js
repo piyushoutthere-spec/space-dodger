@@ -60,11 +60,20 @@ let keys ={
 function update(){
     requestAnimationFrame(update);
 
+    context.clearRect(0,0,board.width,board.height);
+
+    //game over screen
     if(gameover){
+        context.fillStyle = "white";
+        context.textAlign = "center";
+
+        context.font = "50px Courier New";
+        context.fillText("GAME OVER",boardWidth/2,boardHeight/2);
+
+        context.font = "22px Courier New";
+        context.fillText("Final Score: "+score, boardWidth/2,boardHeight/2+45);
         return;
     }
-
-    context.clearRect(0,0,board.width,board.height);
 
     //spaceship movement
     velocityy += gr;

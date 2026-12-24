@@ -45,6 +45,8 @@ let ship = {
 let gr = 0.05;
 let velocityy =0;
 
+let gameover = false;
+
 let keys ={
     up:false,
     down:false
@@ -53,6 +55,10 @@ let keys ={
 //draw n update game
 function update(){
     requestAnimationFrame(update);
+
+    if(gameover){
+        return;
+    }
 
     context.clearRect(0,0,board.width,board.height);
 
@@ -90,6 +96,12 @@ function update(){
     context.drawImage(ast.img,-ast.width/2,-ast.height/2,ast.width,ast.height);
 
     context.restore();
+
+    //check collision
+    if(collision(ship,ast)){
+        gameover = true;
+        return;
+    }
     }
 }
 
@@ -110,6 +122,14 @@ function placeast(){
         rotatesp: (Math.random()-0.5)*0.08
     };
     astarray.push(ast);
+}
+
+//check collison
+function collision(ship,ast){
+    return ship.x < ast.x + ast.width &&
+           ship.x + ship.width > ast.x &&
+           ship.y < ast.y + ast.height &&
+           ship.y + ship.height > ast.y;
 }
 
 window.onload = function(){

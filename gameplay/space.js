@@ -207,6 +207,9 @@ window.onload = function(){
 
     document.getElementById("restart").addEventListener("click",restart);
 
+    document.getElementById("back").addEventListener("click",function(){
+        window.location.href = "../menu/menu.html";
+    });
     requestAnimationFrame(update);
     moreast();
 };
@@ -230,3 +233,4 @@ function stopship(e){
         keys.down = false;
     }
 }
+

@@ -47,6 +47,9 @@ let velocityy =0;
 
 let gameover = false;
 
+//score
+let score = 0;
+
 let keys ={
     up:false,
     down:false
@@ -102,7 +105,16 @@ function update(){
         gameover = true;
         return;
     }
+
+    //increase score when asteriod passes ship
+    if(ast.x + ast.width< ship.x && !ast.scored){
+        score++;
+        ast.scored = true;
     }
+    }
+    context.fillStyle = "white";
+    context.font = "25px Courier New";
+    context.fillText("Score:"+ score,20,35);
 }
 
 //create random asetiods
@@ -126,10 +138,12 @@ function placeast(){
 
 //check collison
 function collision(ship,ast){
-    return ship.x < ast.x + ast.width &&
-           ship.x + ship.width > ast.x &&
-           ship.y < ast.y + ast.height &&
-           ship.y + ship.height > ast.y;
+    let pad = 7;
+
+    return ship.x + pad < ast.x + ast.width - pad &&
+           ship.x + ship.width - pad > ast.x + pad &&
+           ship.y + pad < ast.y + ast.height - pad &&
+           ship.y + ship.height - pad > ast.y + pad;
 }
 
 window.onload = function(){

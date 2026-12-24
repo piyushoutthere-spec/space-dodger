@@ -42,13 +42,14 @@ let ship = {
     height: shipHeight
 };
 
-let gr = 0.05;
+let gr = 0.015;
 let velocityy =0;
 
 let gameover = false;
 
 //score
 let score = 0;
+let level = 1;
 
 let keys ={
     up:false,
@@ -68,14 +69,15 @@ function update(){
     //spaceship movement
     velocityy += gr;
     if(keys.up){
-        velocityy -= 0.35;
+        velocityy -= 0.12;
     }
 
     if(keys.down){
-        velocityy += 0.35;
+        velocityy += 0.12;
     }
 
-    velocityy = Math.max(Math.min(velocityy,4),-4);
+    velocityy = Math.max(Math.min(velocityy,2.5),-2.5);
+
 
     ship.y += velocityy;
 
@@ -111,10 +113,18 @@ function update(){
         score++;
         ast.scored = true;
     }
+
+    //update difficulyl level
+    level = Math.floor(score/5)+1;
+
+    //increase speed
+    astspeed = -(3+(level-1)*0.5);
+
     }
     context.fillStyle = "white";
     context.font = "25px Courier New";
     context.fillText("Score:"+ score,20,35);
+    context.fillText("Level: "+ level,20,65);
 }
 
 //create random asetiods
@@ -136,9 +146,18 @@ function placeast(){
     astarray.push(ast);
 }
 
+//spawn asteriod based on level
+function moreast(){
+    placeast();
+
+    let mast = Math.max(250,1000 - (level-1)*100);
+
+    setTimeout(moreast,mast);
+}
+
 //check collison
 function collision(ship,ast){
-    let pad = 7;
+    let pad = 8;
 
     return ship.x + pad < ast.x + ast.width - pad &&
            ship.x + ship.width - pad > ast.x + pad &&
@@ -157,7 +176,7 @@ window.onload = function(){
     document.addEventListener("keyup",stopship);
 
     requestAnimationFrame(update);
-    setInterval(placeast, 1400);
+    moreast();
 };
 
 
